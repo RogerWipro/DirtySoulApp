@@ -1,0 +1,40 @@
+#container {
+  text-align: center;
+  background-color: black;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+
+  img {
+    width: 130%;
+    margin-top: 50%;
+  }
+}
+
+#background-content {
+  background: black;
+}
+
+ion-content {
+  background-color: black;
+}
+
+#botoes {
+
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+
+  ion-button {
+    display: block;
+    margin-bottom: 10px;
+    --background: #eee;
+    --color:#333;
+  }
+}

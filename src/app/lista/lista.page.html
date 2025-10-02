@@ -1,0 +1,74 @@
+
+  <ion-header [translucent]="true">
+    <ion-toolbar>
+      <div id="header">
+        <ion-buttons slot="start">
+          <ion-back-button defaultHref="/"></ion-back-button>
+        </ion-buttons>
+        <ion-title>
+          Dirty Soul - Criar Repertório
+        </ion-title>
+      </div>
+      <div>
+        <ion-searchbar
+          slot="start"
+          placeholder="Buscar..."
+          (ionInput)="onBuscaChange($event)">
+        </ion-searchbar>
+      </div>
+      <div>
+        <ion-buttons slot="primary">
+          <ion-button (click)="ordenarPor('tempo')">
+            Tempo
+            <ion-badge *ngIf="isCampoAtivo('tempo')">{{ direcao() }}</ion-badge>
+          </ion-button>
+          <ion-button (click)="ordenarPor('titulo')">
+            Título
+            <ion-badge *ngIf="isCampoAtivo('titulo')">{{ direcao() }}</ion-badge>
+          </ion-button>
+          <ion-button (click)="ordenarPor('banda')">
+            Banda
+            <ion-badge *ngIf="isCampoAtivo('banda')">{{ direcao() }}</ion-badge>
+          </ion-button>
+          <ion-button (click)="ordenarPor('genero')">
+            Gênero
+            <ion-badge *ngIf="isCampoAtivo('genero')">{{ direcao() }}</ion-badge>
+          </ion-button>
+        </ion-buttons>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <ion-header collapse="condense">
+      <ion-toolbar>
+        <ion-title size="large">Blank</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <div id="container">
+      <ion-list>
+        <ion-card *ngFor="let musica of musicas$ | async">
+          <ion-item>
+            <ion-checkbox
+              slot="start"
+              [checked]="isChecked(musica.id)"
+              (ionChange)="onCheckChange(musica.id, $event.detail.checked)">
+            </ion-checkbox>
+            <ion-label>
+              <h1>{{ musica.titulo }}</h1>
+              <h2>{{ musica.banda }}</h2>
+              <h3>{{ musica.tempo }} - {{ musica.genero }}</h3>
+            </ion-label>
+          </ion-item>
+        </ion-card>
+      </ion-list>
+    </div>
+  </ion-content>
+  <ion-footer *ngIf="temSelecionadas" (click)="abrirModalCadastroShow()">
+    <ion-toolbar color="primary">
+      <ion-title>
+        Finalizar - Tempo total do show: {{ tempoTotal }}
+      </ion-title>
+    </ion-toolbar>
+  </ion-footer>

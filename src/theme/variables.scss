@@ -1,0 +1,16 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+  /* Cores padrão do tema claro */
+  --ion-background-color: #ffffff;
+  --ion-text-color: #222222;
+  /* ... outras variáveis */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #181818;
+    --ion-text-color: #f4f4f4;
+    /* ... outras variáveis para escuro */
+  }
+}

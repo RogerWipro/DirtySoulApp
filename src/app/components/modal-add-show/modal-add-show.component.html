@@ -1,0 +1,33 @@
+  <ion-header>
+      <ion-toolbar>
+        <ion-title>Cadastrar Show</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="dismiss()">Cancelar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <ion-item>
+          <ion-label position="stacked">Local</ion-label>
+          <ion-input [(ngModel)]="local"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Data</ion-label>
+          <ion-datetime [(ngModel)]="data"></ion-datetime>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Repertório</ion-label>
+        </ion-item>
+        <ion-list>
+          <ion-item *ngFor="let musica of musicas">
+            <ion-label>{{ musica.titulo }} - {{ musica.banda }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-list>
+      <ion-footer>
+        <ion-toolbar>
+          <ion-button expand="block" (click)="salvar()">Salvar</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ion-content>
